@@ -95,9 +95,22 @@ const deleteCategoryService = async (id: number) => {
 
   return { success: true };
 };
+export const getCategoriesService = async () => {
+  const categories = await prisma.category.findMany({
+    orderBy: {
+      name: "asc",
+    },
+    select: {
+      id: true,
+      name: true,
+    },
+  });
 
+  return { categories };
+};
 export default {
   createCategoryService,
   updateCategoryService,
-  deleteCategoryService
+  deleteCategoryService,
+  getCategoriesService
 };

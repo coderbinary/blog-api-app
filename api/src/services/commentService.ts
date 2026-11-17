@@ -112,7 +112,6 @@ const updateCommentOnPostService = async ({
   commentId: number;
   body: string;
 }) => {
-
   const existingComment = await prisma.comment.findFirst({
     where: {
       id: commentId,
@@ -185,10 +184,7 @@ const deleteCommentOnPostService = async ({
   return { success: true };
 };
 
-const forceDeleteCommentService = async (
-  postId: number,
-  commentId: number,
-) => {
+const forceDeleteCommentService = async (postId: number, commentId: number) => {
   // Verify comment exists and actually belongs to the given post
   const comment = await prisma.comment.findFirst({
     where: {
@@ -212,10 +208,38 @@ const forceDeleteCommentService = async (
   });
 };
 
+const getRecentCommentsService = async () => {
+  const comments = await prisma.comment.findMany({
+    take: 10,
+    orderBy: {
+      createdAt: "desc",
+    },
+    select: {
+      id: true,
+      body: true,
+      createdAt: true,
+      author: {
+        select: {
+          username: true,
+        },
+      },
+      post: {
+        select: {
+          id: true,
+          title: true,
+        },
+      },
+    },
+  });
+
+  return { comments };
+};
+
 export default {
   getCommentsOfPostService,
   createCommentOnPostService,
   updateCommentOnPostService,
   deleteCommentOnPostService,
   forceDeleteCommentService,
+  getRecentCommentsService
 };

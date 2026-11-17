@@ -45,7 +45,6 @@ const getCommentsOfPost = async (
   }
 };
 
-
 const createCommentOnPost = async (
   req: Request,
   res: Response,
@@ -125,11 +124,29 @@ const deleteCommentOnPost = async (
   } catch (err) {
     next(err);
   }
-};  
+};
+
+const getRecentComments = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const result = await commentService.getRecentCommentsService();
+
+    res.status(200).json({
+      success: true,
+      ...result,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
 
 export default {
   getCommentsOfPost,
   createCommentOnPost,
   updateCommentOnPost,
-  deleteCommentOnPost
+  deleteCommentOnPost,
+  getRecentComments,
 };

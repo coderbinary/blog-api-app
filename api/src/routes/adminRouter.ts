@@ -15,9 +15,12 @@ adminRouter.post("/login",loginValidation,validate,adminController.login);
 
 adminRouter.use(requireAdmin);
 
-adminRouter.get("/logout",adminController.logout);
+adminRouter.post("/logout",adminController.logout);
 adminRouter.get("/auth/me", adminController.getAdmin);
 adminRouter.get("/stats", adminController.getDashboardStats);
+adminRouter.get("/recent-posts", postController.getRecentPosts);
+adminRouter.get("/recent-comments", commentController.getRecentComments);
+
 
 adminRouter.get("/posts", getPostsValidation,validate,adminController.getAllPosts);
 adminRouter.post("/posts", createPostValidation,validate,adminController.createPost);
@@ -25,6 +28,7 @@ adminRouter.get("/posts/:postId",postController.getPostById);
 adminRouter.patch("/posts/:postId", updatePostValidation,validate,adminController.updatePost);
 adminRouter.delete("/posts/:postId", deletePostValidation,validate,adminController.deletePost);
 
+adminRouter.get("/categories",adminController.getCategories);
 adminRouter.post("/categories", createCategoryValidation,validate,adminController.createCategory);
 adminRouter.patch("/categories/:id", updateCategoryValidation,validate,adminController.updateCategory);
 adminRouter.delete("/categories/:id",deleteCategoryValidation,validate,adminController.deleteCategory);

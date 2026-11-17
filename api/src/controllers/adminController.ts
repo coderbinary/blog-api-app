@@ -7,7 +7,7 @@ import { env } from "../config/env.js";
 import bcrypt from "bcryptjs";
 import { generateAdminToken } from "../lib/token.js";
 import postService from "../services/postService.js";
-import categoryService from "../services/categoryService.js";
+import categoryService, { getCategoriesService } from "../services/categoryService.js";
 import commentService from "../services/commentService.js";
 import userService from "../services/userService.js";
 
@@ -360,6 +360,23 @@ const logout = async (req: Request, res: Response, next: NextFunction) => {
   })
 };
 
+export const getCategories = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const result = await getCategoriesService();
+
+    res.status(200).json({
+      success: true,
+      ...result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export default {
   login,
   getAllPosts,
@@ -375,4 +392,5 @@ export default {
   getAdmin,
   getDashboardStats,
   logout,
+  getCategories
 };

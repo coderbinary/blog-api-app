@@ -22,17 +22,18 @@ interface UpdatePostInput {
   categoryId?: number;
 }
 
-const getRecentPosts = async () => {
+const getRecentPosts = async (isAdmin: boolean) => {
   try {
     const posts = await prisma.post.findMany({
       where: {
-        published: true,
+        ...(isAdmin ? {} : { published: true })
       },
       orderBy: {
         createdAt: "desc",
       },
       take: 3,
       select: {
+        published: true,
         description: true,
         content: true,
         createdAt: true,

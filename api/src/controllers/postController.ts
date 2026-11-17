@@ -37,7 +37,8 @@ const getPosts = async (
 
 const getRecentPosts = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await postService.getRecentPosts();
+    const isAdmin = Boolean(res.locals.user);
+    const result = await postService.getRecentPosts(isAdmin);
     return res.status(200).json({
       success: true,
       message: "Recent Posts Found",
