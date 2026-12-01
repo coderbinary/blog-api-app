@@ -6,7 +6,7 @@ interface CreatePostInput {
   title: string;
   description?: string;
   coverImageUrl?: string;
-  content: string;
+  content: Prisma.InputJsonValue;
   published?: boolean;
   categoryId: number;
   authorId: number;

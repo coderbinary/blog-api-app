@@ -10,12 +10,13 @@ import postService from "../services/postService.js";
 import categoryService, { getCategoriesService } from "../services/categoryService.js";
 import commentService from "../services/commentService.js";
 import userService from "../services/userService.js";
+import type { Prisma } from "../generated/prisma/client.js";
 
 interface PostCreationData {
   title: string;
   description?: string;
   coverImageUrl?: string;
-  content: string;
+  content: Prisma.InputJsonValue;
   published?: boolean;
   categoryId: number;
 }
