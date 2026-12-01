@@ -35,7 +35,7 @@ model Post {
   description    String?
   coverImageUrl  String?
 
-  content        String
+  content        Json
 
   published      Boolean    @default(false)
 
