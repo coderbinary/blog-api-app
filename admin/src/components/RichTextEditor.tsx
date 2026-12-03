@@ -1,18 +1,18 @@
 
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 
 interface RichTextEditorProps {
-  content: string;
-  onChange: (content: string) => void;
+  content: JSONContent;
+  onChange: (content: JSONContent) => void;
 }
 
 export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [StarterKit],
-    content: content ? JSON.parse(content) : "",
+    content,
     onUpdate: ({ editor }) => {
-      onChange(JSON.stringify(editor.getJSON()));
+      onChange(editor.getJSON());
     },
   });
 
@@ -25,9 +25,8 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={`rounded px-3 py-1.5 text-sm font-bold ${
-            editor.isActive("bold") ? "bg-gray-200" : "hover:bg-gray-200"
-          }`}
+          className={`rounded px-3 py-1.5 text-sm font-bold ${editor.isActive("bold") ? "bg-gray-200" : "hover:bg-gray-200"
+            }`}
         >
           B
         </button>
@@ -35,9 +34,8 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={`rounded px-3 py-1.5 text-sm italic ${
-            editor.isActive("italic") ? "bg-gray-200" : "hover:bg-gray-200"
-          }`}
+          className={`rounded px-3 py-1.5 text-sm italic ${editor.isActive("italic") ? "bg-gray-200" : "hover:bg-gray-200"
+            }`}
         >
           I
         </button>
@@ -47,11 +45,10 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }
-          className={`rounded px-3 py-1.5 text-sm ${
-            editor.isActive("heading", { level: 2 })
+          className={`rounded px-3 py-1.5 text-sm ${editor.isActive("heading", { level: 2 })
               ? "bg-gray-200"
               : "hover:bg-gray-200"
-          }`}
+            }`}
         >
           H2
         </button>
@@ -61,11 +58,10 @@ export function RichTextEditor({ content, onChange }: RichTextEditorProps) {
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }
-          className={`rounded px-3 py-1.5 text-sm ${
-            editor.isActive("heading", { level: 3 })
+          className={`rounded px-3 py-1.5 text-sm ${editor.isActive("heading", { level: 3 })
               ? "bg-gray-200"
               : "hover:bg-gray-200"
-          }`}
+            }`}
         >
           H3
         </button>

@@ -1,4 +1,5 @@
 import type { RegisterOptions } from "react-hook-form";
+import type { JSONContent } from "@tiptap/react";
 
 export interface AdminAuthStatus {
   success: boolean;
@@ -99,4 +100,22 @@ export interface CategoryResponse {
     id: number,
     name: string,
     }[]
+}
+
+export interface CreatePostInput {
+  title: string;
+  description?: string;
+  coverImageUrl?: string;
+  content: JSONContent;
+  published?: boolean;
+  categoryId: number;
+}
+export interface CreatePostResponse {
+  success: boolean;
+  message: string;
+  post: {
+    id: number;
+    title: string;
+    slug: string;
+  };
 }
