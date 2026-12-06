@@ -33,6 +33,7 @@ const getRecentPosts = async (isAdmin: boolean) => {
       },
       take: 3,
       select: {
+        id: true,
         published: true,
         description: true,
         content: true,
@@ -277,6 +278,7 @@ const getPostByIdService = async (id: number, isAdmin = false) => {
       ...(isAdmin ? {} : { published: true }),
     },
     select: {
+      id: true,
       title: true,
       content: true,
       published: true, // Included so admins can see status in preview
