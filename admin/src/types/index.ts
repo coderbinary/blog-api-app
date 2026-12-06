@@ -53,6 +53,7 @@ export interface DashboardPost {
   category: {
     name: string;
   };
+  id: number,
   title: string;
   description: string | null;
   content: string;
